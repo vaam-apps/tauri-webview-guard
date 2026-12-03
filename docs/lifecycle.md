@@ -117,9 +117,9 @@ stateDiagram-v2
 `Crash` is not a state this plugin can reach: stock Tauri 2.11.6 dies on
 API 24/25 before any plugin is constructed
 ([tauri-apps/tauri#8788](https://github.com/tauri-apps/tauri/issues/8788),
-measured in `verification/logs/cr53-stock-tauri-crash.logcat.txt`). It is drawn here because it is what an Android 7 user actually sees. The app
-avoids it by raising `minSdk` to 26 or applying the Jackson workaround; see
-[Android](/platforms/android).
+measured in `verification/logs/cr53-stock-tauri-crash.logcat.txt`). It is drawn
+here because it is what an Android 7 user actually sees. The app avoids it by raising `minSdk` to 26 or applying the Jackson workaround;
+see [Android](/platforms/android).
 
 `ProcessKilled` — Android restarting an app that holds the old WebView after a provider update — is
 not something measured here: the emulators have no Play Store (`com.android.vending`

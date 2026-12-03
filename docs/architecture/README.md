@@ -12,6 +12,6 @@ the table names them.
 | 5 Building block view       | [05-building-block-view.md](./05-building-block-view.md)       | Reference   |
 | 6 Runtime view              | [The lifecycle](../lifecycle.md)                               | Explanation |
 | 9 Architecture decisions    | [09-architecture-decisions.md](./09-architecture-decisions.md) | Reference   |
-| 10 Quality requirements     | [Device verification](../verification/README.md)               | Reference   |
+| 10 Quality requirements     | [Device verification](../verification/)                        | Reference   |
 | 11 Risks and technical debt | [Upstream dependencies](../reference/upstream.md)              | Reference   |
 | 12 Glossary                 | [12-glossary.md](./12-glossary.md)                             | Reference   |

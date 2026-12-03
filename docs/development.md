@@ -17,4 +17,4 @@ cd src-tauri/gen/android && ./gradlew :tauri-plugin-webview-guard:testDebugUnitT
 
 On a device, the example app is the test: see
 [`examples/tauri-app/README.md`](https://github.com/vaam-apps/tauri-webview-guard/blob/main/examples/tauri-app/README.md) and
-[`docs/verification/`](verification/README.md).
+[`docs/verification/`](verification/).
