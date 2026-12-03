@@ -12,10 +12,10 @@
 ## Install
 
 Pin the tag. Like its sibling
-[`tauri-sign-keypair`](https://github.com/vaam-apps/tauri-sign-keypair), this
-plugin is consumed by git ref, not from crates.io or npm: Rust, Kotlin, Swift
-and TypeScript ship from one tag, and publishing only two of them would let
-the others drift.
+[`tauri-sign-keypair`](https://github.com/vaam-apps/tauri-sign-keypair), apps
+consume this plugin by git ref, not from crates.io or npm. Rust, Kotlin, Swift
+and TypeScript ship from one tag. Publishing only two of them would let the
+others drift.
 
 ```bash
 cargo add tauri-plugin-webview-guard --git https://github.com/vaam-apps/tauri-webview-guard --tag vX.Y.Z
@@ -77,14 +77,14 @@ denied on its own:
 | `webview-guard:allow-open-update` | Enables the `open_update` command   |
 | `webview-guard:deny-open-update`  | Denies the `open_update` command    |
 
-Neither command can change anything a page could not already see or do:
+Neither command can change anything a page could not already see or do.
 `status` reports the engine version and the verdict the guard already acted
-on at boot; `open_update` opens a public store listing.
+on at boot. `open_update` opens a public store listing.
 
 ## Before you ship
 
-- **iOS:** set the deployment target to your floor, and check it actually
-  reached the Xcode project — it often does not.
+- **iOS:** set the deployment target to your floor. Then check that it
+  actually reached the Xcode project — it often does not.
   [iOS: the deployment target is the real defence](/platforms/ios#the-deployment-target-is-the-real-defence).
 - **Android 7.x (API 24/25):** stock Tauri crashes there before any plugin,
   this one included, is constructed.
@@ -95,9 +95,9 @@ on at boot; `open_update` opens a public store listing.
 ## Try the example
 
 [`examples/tauri-app`](https://github.com/vaam-apps/tauri-webview-guard/tree/main/examples/tauri-app)
-registers the guard exactly as an app would. On an engine at or above the
-floor its page prints the user agent, the floor probe's verdict, the state of
-Tauri's IPC, and the plugin's `status()`; below the floor the page never loads
+registers the guard exactly as an app would. At or above the floor, its page
+prints the user agent, the floor probe's verdict, the state of
+Tauri's IPC, and the plugin's `status()`. Below the floor the page never loads,
 and the native dialog is all there is.
 
 ```bash
@@ -112,7 +112,7 @@ npm run tauri android build -- --debug --target aarch64 --apk
 ```
 
 Its diagnostic build (`WEBVIEW_GUARD_EXAMPLE_MIN_CHROMIUM=1`) lowers the floor
-on purpose, to show what a below-floor engine does to the page and to Tauri's
-IPC; on iOS, `SIMCTL_CHILD_WEBVIEW_GUARD_EXAMPLE_MIN_IOS=99.0` forces the
+on purpose. It shows what a below-floor engine does to the page and to Tauri's
+IPC. On iOS, `SIMCTL_CHILD_WEBVIEW_GUARD_EXAMPLE_MIN_IOS=99.0` forces the
 alert on a current simulator. See the example's
 [README](https://github.com/vaam-apps/tauri-webview-guard/blob/main/examples/tauri-app/README.md).

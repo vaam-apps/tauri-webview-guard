@@ -7,28 +7,28 @@ worse:
 
 - **Chromium 99–110** lays out perfectly and gets every derived colour wrong.
   Each `color-mix(in oklab, var(--x) 30%, transparent)` is invalid, so the token
-  falls back to full strength: a 30 %-opacity skeleton becomes a near-white
-  blob, a subtle border becomes a hard line. The app looks _subtly wrong_, and
+  falls back to full strength. A 30 %-opacity skeleton becomes a near-white
+  blob, and a subtle border becomes a hard line. The app looks _subtly wrong_, and
   the report reads as a bug, not as an old engine.
 - **Below Chromium 99** there are no cascade layers, and Tailwind v4 emits its
   entire stylesheet inside `@layer`. A parser that does not know the at-rule
   discards the whole block: a white screen.
 
-The owner of the apps this was built for has ruled the floor final — no
+The owner of the apps this plugin serves has ruled the floor final — no
 normalizer, no polyfill, no transpilation. So the job is not to make an old
-engine work; it is to **refuse to boot into one and say how to fix it**,
-instead of showing a screen the user will read as "this app is broken".
+engine work. The job is to **refuse to boot into one and say how to fix it**.
+The guard shows that instead of a screen the user will read as "this app is broken".
 
 On Android the fix is usually two taps: the WebView is a Play-updatable
-component, independent of the OS. On iOS WKWebView ships with the OS, so the
+component, independent of the OS. On iOS WKWebView ships with the OS. So the
 real defence is the App Store refusing to install at all (see
-[iOS: the deployment target is the real defence](/platforms/ios#the-deployment-target-is-the-real-defence));
-the in-app check is the second line.
+[iOS: the deployment target is the real defence](/platforms/ios#the-deployment-target-is-the-real-defence)).
+The in-app check is the second line.
 
 ## Why the dialog is native, never HTML
 
 On Chromium 53, Tauri's own injected IPC script does not parse (object spread,
-Chromium 60), so `window.__TAURI_INTERNALS__.postMessage` is never defined and
+Chromium 60). So `window.__TAURI_INTERNALS__.postMessage` is never defined, and
 **every `invoke()` rejects** — measured, see
 [the verification note](/verification/#does-tauri-s-ipc-work-on-chromium-53-no).
 An HTML fallback page whose "Update" button calls a Tauri command is dead on
