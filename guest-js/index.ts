@@ -11,7 +11,7 @@
  *   `{ status: "error", error }`, where `error.kind` is `"unsupported"` on
  *   every desktop target and, for `openUpdate`, on iOS.
  * - `FLOOR_PROBE_PATH`: the path of the ES5 floor probe inside this package,
- *   for inlining into `index.html` in a browser build. See the README.
+ *   for inlining into `index.html` in a browser build. See docs/guide/floor-probe.md.
  */
 
 export * from './bindings'
