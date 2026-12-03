@@ -71,6 +71,7 @@ export default defineMd3Config({
         text: "More",
         items: [
           { text: "Upstream dependencies", link: "/reference/upstream" },
+          { text: "Running the tests", link: "/development" },
           { text: "Changelog", link: "/reference/changelog" },
           { text: "All vaam-apps docs", link: "https://vaam-apps.github.io/vitepress-md3/projects/" },
         ],
@@ -114,6 +115,7 @@ export default defineMd3Config({
         text: "Reference",
         items: [
           { text: "Upstream dependencies", link: "/reference/upstream" },
+          { text: "Running the tests", link: "/development" },
           { text: "Changelog", link: "/reference/changelog" },
         ],
       },
