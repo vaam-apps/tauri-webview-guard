@@ -1,7 +1,7 @@
 # tauri-plugin-webview-guard
 
-Refuses to boot a Tauri v2 app into a WebView engine below its CSS floor, and
-tells the user — in a **native** dialog — how to fix it. It is for Tauri apps
+Refuses to boot a Tauri v2 app into a WebView engine below its CSS floor. It
+tells the user how to fix it, in a **native** dialog. It is for Tauri apps
 whose styles need Chromium 111 or Safari 16.4, such as apps built with
 Tailwind v4.
 
