@@ -71,6 +71,7 @@ export default defineMd3Config({
         text: "More",
         items: [
           { text: "Upstream dependencies", link: "/reference/upstream" },
+          { text: "Running the tests", link: "/development" },
           { text: "Changelog", link: "/reference/changelog" },
           { text: "All vaam-apps docs", link: "https://vaam-apps.github.io/vitepress-md3/projects/" },
         ],
@@ -111,9 +112,21 @@ export default defineMd3Config({
         ],
       },
       {
+        text: "Architecture",
+        items: [
+          { text: "Overview", link: "/architecture/README" },
+          { text: "Introduction and goals", link: "/architecture/01-introduction-and-goals" },
+          { text: "Context and scope", link: "/architecture/03-context-and-scope" },
+          { text: "Building blocks", link: "/architecture/05-building-block-view" },
+          { text: "Decisions", link: "/architecture/09-architecture-decisions" },
+          { text: "Glossary", link: "/architecture/12-glossary" },
+        ],
+      },
+      {
         text: "Reference",
         items: [
           { text: "Upstream dependencies", link: "/reference/upstream" },
+          { text: "Running the tests", link: "/development" },
           { text: "Changelog", link: "/reference/changelog" },
         ],
       },
