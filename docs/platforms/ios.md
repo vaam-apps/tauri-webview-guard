@@ -20,34 +20,35 @@ eight majors.
 - The WebView is stopped, blanked with an empty document, and hidden, in
   `load(webview:)`. Tauri's navigation hook then refuses the app's navigation
   when WebKit asks for its policy.
-- A `UIAlertController` says to **update iOS**. If the root view controller
-  is not in a window yet, the guard polls the run loop (every 25 ms, up to 200
-  times) until it is: presenting on a detached controller would silently show
-  nothing.
-- The alert has **no buttons**: iOS has no public URL that opens Software
-  Update (`openSettingsURLString` opens this app's own settings page — a dead
-  end dressed as a way forward), and apps are not meant to quit themselves.
+- A `UIAlertController` says to **update iOS**. The root view controller may
+  not be in a window yet. Then the guard polls the run loop (every 25 ms, up to
+  200 times) until it is. Presenting on a detached controller would silently
+  show nothing.
+- The alert has **no buttons**. There is no public iOS URL that opens Software
+  Update: `openSettingsURLString` opens this app's own settings page, a dead
+  end dressed as a way forward. And apps are not meant to quit themselves.
 - `openUpdate()` returns `unsupported` — WKWebView has no store listing.
 
-What the user sees first is a black window (the hidden WebView), then the
-alert: 0.16 s from plugin construction to alert on the iOS 26.5 simulator.
+The user first sees a black window (the hidden WebView), then the alert. On
+the iOS 26.5 simulator, the alert came 0.16 s after plugin construction.
 
 ![The iOS alert, with the floor forced to 99.0 on an iOS 26.5 simulator](../verification/screenshots/ios26-forced99.png)
 
 ## The deployment target is the real defence
 
 In-app, the guard can only explain. The fix for iOS is not to install at all
-on a version that cannot render the app — which the App Store does for you
-if the deployment target says so. **Tauri 2.11.6's default is `14.0`**
-(`tauri-utils`'s `ios_minimum_system_version` at tag `tauri-v2.11.6`; the
+on a version that cannot render the app. The App Store does that for you if
+the deployment target says so. **Tauri 2.11.6's default is `14.0`**
+(`tauri-utils`'s `ios_minimum_system_version` at tag `tauri-v2.11.6`). The
 `dev` branch already says `15.0`, so anything documented from `dev` will not
-match what you ship). Either way it is below 16.4. Set it:
+match what you ship. Either way it is below 16.4. Set it:
 
 ```json
 { "bundle": { "iOS": { "minimumSystemVersion": "16.4" } } }
 ```
 
 ::: danger The trap: that key only takes effect on the first `tauri ios init`
+
 The CLI writes `gen/apple/project.yml` only if it does not already exist
 (`crates/tauri-cli/src/mobile/ios/project.rs` at `tauri-v2.11.6`), and no
 later `tauri ios build` touches `IPHONEOS_DEPLOYMENT_TARGET`. Change the key
@@ -69,10 +70,10 @@ renders with `File::create` — every time:
 }
 ```
 
-with `ios-project.yml.hbs` a copy of Tauri's own template for your Tauri version
-(a Handlebars template, not YAML until rendered — hence the `.hbs`, which also
-keeps YAML linters off it; the example carries 2.11.6's verbatim:
-[`examples/tauri-app/src-tauri/ios-project.yml.hbs`](https://github.com/vaam-apps/tauri-webview-guard/blob/main/examples/tauri-app/src-tauri/ios-project.yml.hbs)).
+with `ios-project.yml.hbs` a copy of Tauri's own template for your Tauri
+version. It is a Handlebars template, not YAML until rendered. Hence the
+`.hbs`, which also keeps YAML linters off it. The example carries 2.11.6's verbatim:
+[`examples/tauri-app/src-tauri/ios-project.yml.hbs`](https://github.com/vaam-apps/tauri-webview-guard/blob/main/examples/tauri-app/src-tauri/ios-project.yml.hbs).
 Then re-run `tauri ios init` after every change to the key, and check:
 
 ```bash
@@ -86,7 +87,7 @@ from the frontend root. Both behaviours measured:
 [`docs/verification/logs/ios-trap/`](https://github.com/vaam-apps/tauri-webview-guard/tree/main/docs/verification/logs/ios-trap).
 
 Devices that stop at iOS 15 (iPhone 6s/6s Plus, 7/7 Plus, SE 1st generation,
-iPod touch 7th generation) can never reach 16.4; for them the deployment target
+iPod touch 7th generation) can never reach 16.4. For them the deployment target
 is the only honest answer, and the in-app alert is a dead end by nature.
 
 ## Forcing the alert on a current simulator
@@ -103,7 +104,8 @@ SIMCTL_CHILD_WEBVIEW_GUARD_EXAMPLE_MIN_IOS=99.0 xcrun simctl launch <udid> app.v
 ```
 
 ::: warning Not measured
-No iOS 16.3 runtime was available, so the below-floor path was exercised only
-with the floor forced on iOS 26.5 — see
+
+No iOS 16.3 runtime was available. So only a run with the floor forced on
+iOS 26.5 exercised the below-floor path — see
 [device verification](/verification/#ios).
 :::

@@ -4,7 +4,7 @@ The whole design rests on one question: can a Tauri v2 mobile plugin act
 before the app's WebView shows — or runs — anything? The answer comes from
 Tauri's own source and was then measured on devices. Every participant and
 transition below cites the `file:line` that backs it, against **tauri 2.11.6**
-and **wry 0.55.1**, so it can be re-checked when either moves
+and **wry 0.55.1**. So you can re-check it when either moves
 (`upstream.json` tracks both).
 
 ## The short answer
@@ -49,9 +49,9 @@ sequenceDiagram
 ```
 
 The `loadUrlMainThread` step is the one that is easy to get wrong, and the first version of this
-plugin did: `loadUrlMainThread` does not load, it **posts** a load, which runs
-_after_ `load(webView)` returns. A guard that only blanked the WebView inside
-`load` watched `about:blank` load and then the app's own
+plugin did get it wrong. `loadUrlMainThread` does not load. It **posts** a
+load, which runs _after_ `load(webView)` returns. A guard that only blanked the
+WebView inside `load` watched `about:blank` load and then the app's own
 `http://tauri.localhost/` load straight after it. The fix is the Rust
 `on_navigation` hook, which Tauri consults from `RustWebView.loadUrl` itself.
 
@@ -122,7 +122,7 @@ here because it is what an Android 7 user actually sees. The app avoids it by
 raising `minSdk` to 26 or applying the Jackson workaround; see [Android](/platforms/android).
 
 `ProcessKilled` — Android restarting an app that holds the old WebView after a provider update — is
-not something measured here: the emulators have no Play Store (`com.android.vending`
+not something measured here. The emulators have no Play Store (`com.android.vending`
 is a 1.8 stub that resolves nothing), so no update could be installed.
 
 ## What was measured, and what was not
@@ -134,8 +134,8 @@ Android: the order above is the logcat order on all four emulator arms
 `about:blank`.
 
 iOS: measured only on an iOS 26.5 simulator with the floor forced to 99.0
-(`verification/logs/ios26-forced99.log.txt`) — no iOS 16.3 runtime is installed
-on the machine this was built on. The order is the unified-log order: WebKit
+(`verification/logs/ios26-forced99.log.txt`). The machine this was built on has
+no iOS 16.3 runtime installed. The order is the unified-log order: WebKit
 asked for the navigation policy _after_ `load(webview:)` had already hidden the
 view. Whether that ordering holds on a slower device is not proven; the
 navigation hook refuses the load whichever comes first, which is why both

@@ -1,8 +1,8 @@
 # Support matrix
 
 The guard acts on the two platforms where an app ships into an engine it does
-not control and cannot update itself: Android, where the WebView is a
-Play-updatable component, and iOS, where WKWebView ships with the OS.
+not control and cannot update itself. On Android the WebView is a
+Play-updatable component. On iOS WKWebView ships with the OS.
 
 | Platform                 | What it checks                                                                                                     | Below the floor                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
