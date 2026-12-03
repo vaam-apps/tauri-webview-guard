@@ -14,15 +14,15 @@ npm run tauri android init
 npm run tauri android build -- --debug --target aarch64 --apk
 ```
 
-On an engine at or above the floor the page loads and prints the user agent,
+On an engine at or above the floor, the page loads. It prints the user agent,
 the floor probe's verdict, the state of Tauri's IPC, and the plugin's
 `status()` through the generated bindings. Below the floor the page never
 loads; the native dialog is all there is.
 
 ## The diagnostic build
 
-To see what a below-floor engine does to the page and to Tauri's IPC — which
-the guard normally never lets you see — lower the floor at compile time:
+The guard normally never lets you see what a below-floor engine does to the
+page and to Tauri's IPC. To see it, lower the floor at compile time:
 
 ```bash
 WEBVIEW_GUARD_EXAMPLE_MIN_CHROMIUM=1 npm run tauri android build -- --debug --target aarch64 --apk
@@ -35,13 +35,13 @@ Chromium 53 it does not: `docs/verification/README.md`.
 ## iOS
 
 `src-tauri/ios-project.yml.hbs` is Tauri 2.11.6's own iOS project template,
-verbatim, set as `bundle.iOS.template` so that `bundle.iOS.minimumSystemVersion`
-(16.4 here) actually reaches the Xcode project on every `tauri ios init` — see
+verbatim, set as `bundle.iOS.template`. So `bundle.iOS.minimumSystemVersion`
+(16.4 here) actually reaches the Xcode project on every `tauri ios init`. See
 the root README's iOS section for why that matters.
 
 To force the iOS alert on a current simulator, override the floor through the
-launch environment (a compile-time variable does not survive the Xcode build
-phase that invokes cargo):
+launch environment. A compile-time variable does not survive the Xcode build
+phase that invokes cargo:
 
 ```bash
 npm run tauri ios init
