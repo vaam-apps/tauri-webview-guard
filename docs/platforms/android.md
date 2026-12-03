@@ -22,11 +22,12 @@ The Chromium major is read from the start of the provider's `versionName`
 
 ## Below the floor
 
-- The WebView is **neutralized**: JavaScript off first, so even a page that
-  does commit cannot run a line of the app's bundle; then hidden
-  (`INVISIBLE`), so not even a blank page paints under the dialog; then any
-  navigation in flight is stopped and replaced with `about:blank` — the one
-  URL the Rust navigation hook still allows.
+- The guard **neutralizes** the WebView in three steps. First it turns
+  JavaScript off, so even a page that does commit cannot run a line of the
+  app's bundle. Then it hides the WebView (`INVISIBLE`), so not even a blank
+  page paints under the dialog. Then it stops any navigation in flight and
+  replaces it with `about:blank` — the one URL the Rust navigation hook still
+  allows.
 - An `AlertDialog` names the provider by its own label ("Android System
   WebView", "Chrome", an OEM name), with **Open Play Store** and **Close app**.
 - **Open Play Store** fires `market://details?id=<provider>`; if nothing
@@ -40,25 +41,25 @@ The Chromium major is read from the start of the provider's `versionName`
   button — there is nothing to link to.
 
 The plugin's manifest is empty on purpose: no permissions and no `<queries>`.
-`getCurrentWebViewPackage` needs neither — the provider's `PackageInfo` is
-handed to the app by the WebView factory, not looked up through
-`PackageManager`, so Android 11's package-visibility filtering does not apply.
+`getCurrentWebViewPackage` needs neither. The WebView factory hands the
+provider's `PackageInfo` to the app; nothing looks it up through
+`PackageManager`. So Android 11's package-visibility filtering does not apply.
 
 ## An unreadable version boots
 
-An unreadable version (no provider, an OEM `versionName` that does not start
-with a Chromium major) is `Verdict::Unknown`: **the app boots**, with a
-warning in the log. An unreadable version is not evidence of an old engine,
-and an "update your WebView" dialog in front of a current device is the same
-dead end as the white screen.
+An unreadable version is `Verdict::Unknown`. Examples are no provider, or an
+OEM `versionName` that does not start with a Chromium major. Then **the app
+boots**, with a warning in the log. An unreadable version is not evidence of
+an old engine. An "update your WebView" dialog in front of a current device is
+the same dead end as the white screen.
 
 ## Release builds and R8
 
-The plugin's classes are kept by `proguard-rules.pro`. Tauri's
-`PluginManager` reaches the plugin class and its commands by reflection, so R8
-cannot see any reference to them; a stripped plugin would mean "No command
-engine found", only in release, only on a minified app — and the guard
-silently never running.
+`proguard-rules.pro` keeps the plugin's classes. Tauri's `PluginManager`
+reaches the plugin class and its commands by reflection, so R8 cannot see any
+reference to them. A stripped plugin would mean "No command engine found",
+only in release, only on a minified app. And the guard would silently never
+run.
 
 ::: warning Not measured
 Every device run so far used a debug APK. The keep rule is in place, but R8
@@ -79,9 +80,9 @@ Either:
 - raise `minSdk` to 26, or
 - force an older Jackson in your generated Gradle project, as
   [`examples/tauri-app/android-7-jackson-workaround.zsh`](https://github.com/vaam-apps/tauri-webview-guard/blob/main/examples/tauri-app/android-7-jackson-workaround.zsh)
-  does (reported working in that issue, and how the Chromium 53 arm here was
-  verified). The generated Gradle project is gitignored, so it has to be
-  patched after every `tauri android init`.
+  does. That issue reports it working, and the Chromium 53 arm here was
+  verified that way. Git ignores the generated Gradle project, so you have to
+  patch it after every `tauri android init`.
 
 The plugin does not do this to your app: overriding a Tauri dependency is your
 call. [Upstream dependencies](/reference/upstream#tauri-android-jackson-api24)

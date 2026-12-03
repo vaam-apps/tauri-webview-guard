@@ -2,11 +2,11 @@
 
 The example app (`examples/tauri-app`), built from this branch, run on four
 Android emulators that bracket the Chromium 111 floor, plus an iOS simulator.
-Every screenshot below was opened and looked at before it was cited, and for
-each Android capture the focused window was recorded — Android 14's
+We opened and looked at every screenshot below before citing it. For each
+Android capture we also recorded the focused window. Android 14's
 "built for an older version of Android" system dialog reads a lot like this
-guard's, so a screenshot is only attributed to the guard when the focused
-window is the example's own `MainActivity` and the UI tree's only package is
+guard's. So a screenshot counts as the guard's only when the focused window is
+the example's own `MainActivity` and the UI tree's only package is
 `app.vaam.webviewguard.example`. The example targets SDK 36 (Tauri's generated
 `gen/android/app/build.gradle.kts`), and that system dialog did not appear on
 any arm.
@@ -21,13 +21,13 @@ any arm.
 | `spike_api36_webview` | 36  | `google_apis` arm64 | same                         |
 
 Profile read back from each device with `wm size` / `wm density`. None of the
-four has a real Play Store: `com.android.vending` is present but is a 1.8 stub
-that resolves no `market:` intent (`pm query-activities` for
+four has a real Play Store. `com.android.vending` is present, but it is a 1.8
+stub that resolves no `market:` intent (`pm query-activities` for
 `market://details?id=x`: "No activities found").
 
 Build: `npm run tauri android build --debug --target aarch64 --apk`, with the
-floor at the plugin default (111), after
-`examples/tauri-app/android-7-jackson-workaround.zsh` — without it, stock Tauri
+floor at the plugin default (111). The build ran after
+`examples/tauri-app/android-7-jackson-workaround.zsh`. Without it, stock Tauri
 does not start on API 24 at all (see below). Each run: `am force-stop`,
 `logcat -c`, `am start`, **15 s settle**, then focus, UI tree, `screencap`,
 logcat.
@@ -46,17 +46,17 @@ Logs and focused windows for each: `logs/cr*-default.logcat.txt`,
 
 **One code path covers all four, but it is two paths inside androidx.** The
 same `WebViewCompat.getCurrentWebViewPackage` call returned the provider on
-API 24 (below API 26 androidx reaches it by reflection into
-`WebViewFactory`) and on 33/34/36 (the public API). All four returned
+API 24 and on 33/34/36. Below API 26 androidx reaches it by reflection into
+`WebViewFactory`; on 33/34/36 it uses the public API. All four returned
 `com.google.android.webview`, so these stock images never exercise the
-Trichrome or OEM case — "never hardcode the package" stands on the API's
+Trichrome or OEM case. "Never hardcode the package" stands on the API's
 contract and a unit test (`assess::tests::the_package_and_label_are_never_hardcoded`),
 not on a difference observed here.
 
 **The 109 arm is the one that justifies the plugin.** Below Chromium 111 the
 app does not go blank until Chromium 99; in between it renders subtly wrong.
-The guard's dialog on 109 is shown _instead of_ that app: the logcat for the
-run has `refused navigation to http://tauri.localhost/` and no
+On 109 the guard shows its dialog _instead of_ that app. The logcat for the
+run has `refused navigation to http://tauri.localhost/`. It has no
 `page load started` for the app URL — only for `about:blank`.
 
 **The dialog survives a round trip to the store.** After Update opened Chrome,
@@ -92,8 +92,8 @@ ipc: REJECTED TypeError: window.__TAURI_INTERNALS__.postMessage is not a functio
 ```
 
 and in logcat: `Uncaught SyntaxError: Unexpected token ...`. The script that
-defines `postMessage` is tauri 2.11.6's `scripts/ipc-protocol.js`, whose line
-77 is an object spread (`...options`, Chromium 60); it fails to parse, so every
+defines `postMessage` is tauri 2.11.6's `scripts/ipc-protocol.js`. Its line 77
+is an object spread (`...options`, Chromium 60). It fails to parse, so every
 `invoke()` rejects. An HTML fallback page with an "Update" button calling
 `invoke("open_store")` would be dead on exactly this engine. The same probe on
 Chromium 109 shows `postMessage=function` and `ipc: OK`. This is why the
@@ -104,18 +104,17 @@ dialog is native — and it would be native regardless.
 Before the Jackson workaround, the API 24 arm never reached the guard:
 `java.lang.NoClassDefFoundError: Failed resolution of: Ljava/lang/BootstrapMethodError;`
 from `ObjectMapper.<clinit>` ← `app.tauri.plugin.PluginManager.<clinit>` ←
-`TauriActivity.onCreate`, i.e. inside Tauri, before any plugin is constructed
-([screenshot](screenshots/cr53-stock-tauri-crash.png): Android's own
+`TauriActivity.onCreate`. That is inside Tauri, before Tauri constructs any
+plugin ([screenshot](screenshots/cr53-stock-tauri-crash.png): Android's own
 "webview-guard example has stopped"; `logs/cr53-stock-tauri-crash.logcat.txt`).
 That is [tauri-apps/tauri#8788](https://github.com/tauri-apps/tauri/issues/8788),
 open. `upstream.json` records it.
 
 ## iOS
 
-No iOS 16.3 runtime is installed on this machine, so the below-floor path was
-exercised on an **iOS 26.5 simulator** (a dedicated `wg-guard-verify` device,
-iPhone 16) with the floor forced through the example's launch-environment
-override:
+This machine has no iOS 16.3 runtime installed. So we exercised the
+below-floor path on an **iOS 26.5 simulator** (a dedicated `wg-guard-verify`
+device, iPhone 16). The example's launch-environment override forced the floor:
 `SIMCTL_CHILD_WEBVIEW_GUARD_EXAMPLE_MIN_IOS=99.0 xcrun simctl launch …`.
 
 | Run                  | Verdict       | What appeared                                                                                                                                                                    | Evidence                                                                     |

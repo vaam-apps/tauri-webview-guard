@@ -32,9 +32,9 @@ floor from them.
   nothing else. Missing components read as zero, so `"16.4"` is `16.4.0` and
   compares equal to the `16.4.0` that `ProcessInfo.operatingSystemVersion`
   reports. The minor is compared, not only the major.
-- **Unknown boots.** An unreadable version is not evidence of an old engine,
-  and an "update your WebView" dialog in front of a current device is the same
-  dead end as the white screen. The app boots, with a warning in the log.
+- **Unknown boots.** An unreadable version is not evidence of an old engine.
+  An "update your WebView" dialog in front of a current device is the same dead
+  end as the white screen. The app boots, with a warning in the log.
 
 ### Validating in a test
 
@@ -57,9 +57,8 @@ The one rule every string follows: **name the component that is out of date,
 and never tell the user to update the app.** The app is current; "update this
 app" sends them to a listing with nothing to install.
 
-Three placeholders are substituted in Rust, once, before the text reaches the
-native side — so Kotlin and Swift show exactly the text the unit tests assert
-on:
+Rust substitutes three placeholders, once, before the text reaches the native
+side. So Kotlin and Swift show exactly the text the unit tests assert on:
 
 | Placeholder   | Android                                                                                                    | iOS           |
 | ------------- | ---------------------------------------------------------------------------------------------------------- | ------------- |
@@ -92,9 +91,9 @@ The Android title and two buttons are deliberately unlike Android 14's own
 "This app was built for an older version of Android" warning, which uses the
 app name as title and a single **OK**.
 
-The iOS alert has **no buttons**: iOS has no public URL that opens Software
-Update (`openSettingsURLString` opens this app's own settings page — a dead end
-dressed as a way forward), and apps are not meant to quit themselves.
+The iOS alert has **no buttons**. There is no public iOS URL that opens Software
+Update: `openSettingsURLString` opens this app's own settings page, a dead end
+dressed as a way forward. And apps are not meant to quit themselves.
 
 ### `AndroidCopy` and `IosCopy`
 

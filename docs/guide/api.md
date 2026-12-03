@@ -1,10 +1,10 @@
 # API
 
-None of this is needed for the guard to work. The guard acts natively during
+The guard does not need any of this to work. The guard acts natively during
 setup, before any JavaScript can run — on a below-floor engine no JavaScript of
 yours ever runs. The two commands exist for an app that wants to _show_ the
-engine (an About screen, a support dump) or to offer the same update link as a
-soft nudge while still above the floor.
+engine, for example on an About screen or in a support dump. An app can also use
+them to offer the same update link as a soft nudge while still above the floor.
 
 | On `app.webview_guard()` | TypeScript              | Returns        | Platforms    |
 | ------------------------ | ----------------------- | -------------- | ------------ |
@@ -54,11 +54,14 @@ the next launch re-probes.
 
 ### `UpdateOpened`
 
-`open_update()` reports where the user was sent: `target` is `StoreTarget`
-`market` (`market://details?id=…` resolved, so the Play Store app opened) or
-`web` (nothing resolved `market://`, so the
-`https://play.google.com/store/apps/details?id=…` fallback opened in a
-browser), and `package` is the provider package whose listing was opened.
+`open_update()` reports where it sent the user. Its `target` is a `StoreTarget`:
+
+- `market`: `market://details?id=…` resolved, so the Play Store app opened.
+- `web`: nothing resolved `market://`, so the
+  `https://play.google.com/store/apps/details?id=…` fallback opened in a
+  browser.
+
+Its `package` is the provider package whose listing opened.
 
 ## TypeScript (tauri-specta)
 
@@ -101,16 +104,16 @@ The distinction that matters most is `unsupported`: "this platform has no such
 capability" is a fact to design around, while `native` — "the capability
 exists and just failed" — is a bug to report.
 
-It is named `WebviewGuardError` rather than `Error` because tauri-specta
-exports a type under its Rust name, and a TypeScript type called `Error`
-shadows the global `Error` — including in the generated bindings' own
+Its name is `WebviewGuardError` rather than `Error` because tauri-specta
+exports a type under its Rust name. A TypeScript type called `Error` would
+shadow the global `Error` — including in the generated bindings' own
 `typedError`, which tests `e instanceof Error`.
 
 ## Why tauri-specta is pinned to a release candidate
 
-`tauri-specta = "=2.0.0-rc.25"`, `specta = "=2.0.0-rc.25"`,
+The pins are `tauri-specta = "=2.0.0-rc.25"`, `specta = "=2.0.0-rc.25"` and
 `specta-typescript = "=0.0.12"` (dev only). tauri-specta 2 has never had a
-stable release; its own crate docs say to pin with `=` during the rc period
+stable release. Its own crate docs say to pin with `=` during the rc period,
 because the generated bindings change shape between rcs. The house plugin
 standard requires end-to-end types, and the owner accepts the rc for that.
 [Upstream dependencies](/reference/upstream#tauri-specta-rc) records what to

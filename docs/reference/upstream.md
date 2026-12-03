@@ -1,10 +1,10 @@
 # Upstream dependencies
 
 [`upstream.json`](https://github.com/vaam-apps/tauri-webview-guard/blob/main/upstream.json)
-lists every pin, workaround and upstream behaviour this plugin depends on, each
-with its URL, its state when recorded, what it is waiting on, and what to
-re-check when it moves — in a shape a scheduled job can poll: for each entry
-with an `upstream.api`, GET it and compare the `field` it names against
+lists every pin, workaround and upstream behaviour this plugin depends on. Each
+entry has its URL, its state when recorded, what it is waiting on, and what to
+re-check when it moves. A scheduled job can poll the file. For each entry with
+an `upstream.api`, GET it and compare the `field` it names against
 `state_when_recorded`.
 
 This page is a readable copy of the entries as recorded on 2026-09-23. The
@@ -24,8 +24,8 @@ JSON file is the source of truth.
   `specta = "=2.0.0-rc.25"` and, for `tests/bindings.rs`,
   `specta-typescript = "=0.0.12"`.
 - **Why:** the house plugin standard requires tauri-specta for end-to-end
-  types. It has never had a stable 2.0 release; its own crate docs tell users
-  to pin with `=` during the rc period because the generated bindings change
+  types. It has never had a stable 2.0 release. Its own crate docs tell users
+  to pin with `=` during the rc period, because the generated bindings change
   shape between rcs.
 - **Upstream:** [crates.io/crates/tauri-specta](https://crates.io/crates/tauri-specta),
   polled on `crate.max_stable_version` (`null` when recorded).
@@ -36,9 +36,9 @@ JSON file is the source of truth.
 ## Android 7 crash in stock Tauri {#tauri-android-jackson-api24}
 
 - **What:** stock Tauri crashes in `TauriActivity.onCreate` on Android 7.x
-  (API 24/25) with `NoClassDefFoundError: java.lang.BootstrapMethodError`, from
-  jackson-databind 2.15.3's static initialiser — before any plugin, this guard
-  included, is constructed. Measured on tauri 2.11.6.
+  (API 24/25) with `NoClassDefFoundError: java.lang.BootstrapMethodError`. The
+  crash comes from jackson-databind 2.15.3's static initialiser, before Tauri
+  constructs any plugin, this guard included. Measured on tauri 2.11.6.
 - **Workaround:** `examples/tauri-app/android-7-jackson-workaround.zsh` forces
   jackson-databind 2.12.7.1 and enables core library desugaring in the
   example's generated Gradle project. The plugin does **not** impose this on
@@ -46,21 +46,21 @@ JSON file is the source of truth.
 - **Upstream:** [tauri-apps/tauri#8788](https://github.com/tauri-apps/tauri/issues/8788),
   open when recorded.
 - **Re-check:** when the issue closes, check the jackson-databind version in
-  the new Tauri release and run the example without the workaround on an
-  API 24 image; if it starts, delete the workaround.
+  the new Tauri release. Run the example without the workaround on an API 24
+  image; if it starts, delete the workaround.
 
 ## Tauri's IPC script on old engines {#tauri-ipc-script-es2018}
 
 - **What:** Tauri's injected IPC script uses object spread (`...options`,
   `scripts/ipc-protocol.js` line 77 in tauri 2.11.6), a Chromium 60 feature.
   On Chromium 53 it fails to parse, so every `invoke()` rejects.
-- **Why it matters here:** it is the premise for the dialog being native —
-  an HTML fallback whose button calls `invoke()` is dead on exactly the
+- **Why it matters here:** it is the premise for the dialog being native.
+  An HTML fallback whose button calls `invoke()` is dead on exactly the
   engines it is for.
 - **Upstream:** raised in a comment on
   [tauri-apps/tauri#8788](https://github.com/tauri-apps/tauri/issues/8788).
 - **Re-check:** informational. If Tauri ever ships an ES5 IPC script, the
-  native dialog stays: it is strictly more robust.
+  native dialog stays: it does not depend on the engine it judges at all.
 
 ## wry's posted first load on Android {#wry-android-loadurl-posted}
 
