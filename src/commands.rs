@@ -17,14 +17,12 @@ use crate::WebviewGuardExt;
 
 /// What the guard found at boot, and what it decided.
 #[command]
-#[specta::specta]
 pub(crate) async fn status<R: Runtime>(app: AppHandle<R>) -> crate::Result<GuardStatus> {
     app.webview_guard().status()
 }
 
 /// Open the WebView provider's store listing. Android only.
 #[command]
-#[specta::specta]
 pub(crate) async fn open_update<R: Runtime>(app: AppHandle<R>) -> crate::Result<UpdateOpened> {
     app.webview_guard().open_update()
 }
