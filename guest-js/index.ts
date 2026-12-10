@@ -14,7 +14,11 @@
  *   for inlining into `index.html` in a browser build. See docs/guide/floor-probe.md.
  */
 
-export * from './bindings'
+// The commands and the types. Not `tauriEvents`, which tauri-specta adds to
+// every bindings file: Tauri's own window events are `@tauri-apps/api`'s to
+// offer, not this plugin's.
+export { commands } from './bindings'
+export type * from './bindings'
 
 /**
  * The floor probe's path relative to this package's root. Resolve it with

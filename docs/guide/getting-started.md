@@ -2,10 +2,12 @@
 
 ## Requirements
 
-- Tauri v2. The plugin is verified against **tauri 2.11.6** and **wry 0.55.1**
-  ([the lifecycle](/lifecycle) cites their source lines).
-- Rust 1.85 or newer (`rust-version` in `Cargo.toml`: tauri-specta
-  2.0.0-rc.25 is an edition-2024 crate).
+- Tauri 2.13 or newer: tauri-specta 2.0.0-rc.30 reads the commands' types
+  from Tauri's command metadata, which 2.13 added. [The lifecycle](/lifecycle)
+  was verified against **tauri 2.11.6** and **wry 0.55.1** and cites their
+  source lines.
+- Rust 1.95 or newer (`rust-version` in `Cargo.toml`: specta 2.0.0-rc.29
+  needs it).
 - The guard acts on **Android** and **iOS**. On desktop it compiles, so
   `tauri dev` runs, but guards nothing — see [Desktop](/platforms/desktop).
 

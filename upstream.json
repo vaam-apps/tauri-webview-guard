@@ -4,7 +4,7 @@
     {
       "id": "tauri-specta-rc",
       "kind": "pin",
-      "what": "tauri-specta = \"=2.0.0-rc.25\" (Cargo.toml), with specta = \"=2.0.0-rc.25\" and, for tests/bindings.rs, specta-typescript = \"=0.0.12\".",
+      "what": "tauri-specta = \"=2.0.0-rc.30\" (Cargo.toml), with specta = \"=2.0.0-rc.29\" and, for tests/bindings.rs, specta-typescript = \"=0.0.16\". rc.30 types commands from Tauri's own command metadata, so it needs tauri 2.13 or later; specta rc.29 needs Rust 1.95. The builder keeps the 1.0 bindings' shape with ErrorHandlingMode::Result and disable_serde_phases.",
       "why": "The house plugin standard requires tauri-specta for end-to-end types. It has never had a stable 2.0 release; its own crate docs tell users to pin with `=` during the rc period because the generated bindings change shape between rcs. The owner accepts the rc deliberately.",
       "upstream": {
         "url": "https://crates.io/crates/tauri-specta",
@@ -12,7 +12,7 @@
         "field": "crate.max_stable_version"
       },
       "state_when_recorded": {
-        "max_version": "2.0.0-rc.25",
+        "max_version": "2.0.0-rc.30",
         "max_stable_version": null
       },
       "waiting_on": "A stable tauri-specta 2.0.0 (and the matching stable specta 2.0.0).",

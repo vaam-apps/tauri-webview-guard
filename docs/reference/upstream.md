@@ -20,9 +20,12 @@ JSON file is the source of truth.
 
 ## tauri-specta release candidate {#tauri-specta-rc}
 
-- **What:** `tauri-specta = "=2.0.0-rc.25"` (`Cargo.toml`), with
-  `specta = "=2.0.0-rc.25"` and, for `tests/bindings.rs`,
-  `specta-typescript = "=0.0.12"`.
+- **What:** `tauri-specta = "=2.0.0-rc.30"` (`Cargo.toml`), with
+  `specta = "=2.0.0-rc.29"` and, for `tests/bindings.rs`,
+  `specta-typescript = "=0.0.16"`. rc.30 reads each command's types from
+  Tauri's own command metadata, so it needs tauri 2.13 or later. specta rc.29
+  needs Rust 1.95. The builder keeps the bindings' 1.0 shape with
+  `ErrorHandlingMode::Result` and `disable_serde_phases()`.
 - **Why:** the house plugin standard requires tauri-specta for end-to-end
   types. It has never had a stable 2.0 release. Its own crate docs tell users
   to pin with `=` during the rc period, because the generated bindings change

@@ -111,8 +111,8 @@ shadow the global `Error` — including in the generated bindings' own
 
 ## Why tauri-specta is pinned to a release candidate
 
-The pins are `tauri-specta = "=2.0.0-rc.25"`, `specta = "=2.0.0-rc.25"` and
-`specta-typescript = "=0.0.12"` (dev only). tauri-specta 2 has never had a
+The pins are `tauri-specta = "=2.0.0-rc.30"`, `specta = "=2.0.0-rc.29"` and
+`specta-typescript = "=0.0.16"` (dev only). tauri-specta 2 has never had a
 stable release. Its own crate docs say to pin with `=` during the rc period,
 because the generated bindings change shape between rcs. The house plugin
 standard requires end-to-end types, and the owner accepts the rc for that.

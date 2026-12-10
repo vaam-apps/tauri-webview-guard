@@ -248,6 +248,14 @@ pub fn specta_builder<R: Runtime>() -> tauri_specta::Builder<R> {
             commands::open_update::<tauri::Wry>,
         ])
         .typ::<Verdict>()
+        // The package's documented shape: each command resolves to
+        // `{ status: "ok", data }` or `{ status: "error", error }`, and never
+        // throws for an error the command returns.
+        .error_handling(tauri_specta::ErrorHandlingMode::Result)
+        // One type per model, as before: no model here reads differently
+        // from how it is written, so the serialize/deserialize split adds
+        // two names for each without telling a caller anything.
+        .disable_serde_phases()
 }
 
 #[cfg(test)]
